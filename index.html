@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>少羽·杨志平 | 雄鹰之翼 · 流量启示录</title>
+    <!-- 引入 Google Fonts 提升阅读体验 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (免费图标库) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #fef9e8;  /* 暖黄基调，呼应向日葵 */
+            color: #1e1a15;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* 滚动进度条 */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, #f5a623, #e67e22);
+            z-index: 1000;
+            transition: width 0.1s ease-out;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+
+        /* 容器宽度缩小，文字占比更精致 */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 3rem;
+        }
+
+        /* 雄鹰 + 少年羽翼专区 */
+        .eagle-section {
+            text-align: center;
+            margin-bottom: 1rem;
+            padding: 0.8rem 0 0.2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .eagle-icon {
+            font-size: 3.2rem;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+            display: inline-block;
+            animation: gentle-float 3s ease-in-out infinite;
+        }
+        @keyframes gentle-float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+        .youth-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #b95f1a, #e68a2e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-top: 0.2rem;
+            margin-bottom: 0.3rem;
+        }
+        .ccc-badge {
+            display: inline-block;
+            background: #2c2b26;
+            color: #ffdd99;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 1px;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+            margin-top: 0.2rem;
+        }
+        .ccc-badge i {
+            margin-right: 5px;
+            font-size: 0.7rem;
+        }
+
+        /* 英雄区微调 (原本hero下方) */
+        .hero {
+            text-align: center;
+            padding: 1.5rem 1rem 2.2rem;
+            margin-bottom: 2rem;
+            border-radius: 2rem;
+            background: linear-gradient(135deg, #fff6e0 0%, #ffecb3 100%);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+            border: 1px solid rgba(245,166,35,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "🌻";
+            font-size: 110px;
+            opacity: 0.08;
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            pointer-events: none;
+            transform: rotate(15deg);
+        }
+        .hero-badge {
+            display: inline-block;
+            background: #e67e22;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            border-radius: 40px;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+        .hero h1 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #c25d00, #f39c12);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 0.4rem;
+        }
+        .hero-sub {
+            font-size: 1rem;
+            color: #5a3e1b;
+            max-width: 600px;
+            margin: 0.6rem auto 0;
+            font-weight: 500;
+        }
+        .hero-meta {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #a05e15;
+        }
+
+        /* 通用卡片 & 动画 (文字占比缩小：卡片内边距略微减小，字体微调) */
+        .card {
+            background: white;
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.6rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.03), 0 1px 4px rgba(0,0,0,0.05);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #f7e9cf;
+        }
+        .card:hover {
+            box-shadow: 0 18px 28px -12px rgba(0,0,0,0.08);
+        }
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            border-left: 5px solid #f5a623;
+            padding-left: 0.9rem;
+            margin-bottom: 1.2rem;
+            color: #2c221b;
+        }
+        .section-title i {
+            color: #e67e22;
+            margin-right: 8px;
+            font-size: 1.3rem;
+        }
+        .highlight-text {
+            background: linear-gradient(120deg, #fff1cf 0%, #fff1cf 40%, transparent 60%);
+            padding: 0 0.2rem;
+            font-weight: 600;
+            color: #b45309;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .stat-item {
+            background: #fffaf0;
+            border-radius: 1rem;
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid #ffe1a0;
+        }
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #e67e22;
+            line-height: 1.2;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #7f5e34;
+        }
+        .quote {
+            font-style: italic;
+            background: #fef4e4;
+            padding: 0.8rem 1.2rem;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            border-left: 4px solid #f5a623;
+            color: #4a3724;
+            font-size: 0.9rem;
+        }
+        .warning-tag {
+            background: #ffedd5;
+            color: #c2410c;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.2rem 0.7rem;
+            border-radius: 30px;
+            display: inline-block;
+            margin-bottom: 0.6rem;
+        }
+        .badge-year {
+            background: #e9e0cf;
+            font-weight: 700;
+            padding: 0.2rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            color: #714a1a;
+            display: inline-block;
+            margin-right: 0.4rem;
+        }
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        .feature-list li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.4rem;
+            position: relative;
+            font-size: 0.92rem;
+        }
+        .feature-list li i {
+            color: #f5a623;
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            font-size: 0.85rem;
+        }
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #f7d9a0, transparent);
+            margin: 0.8rem 0;
+        }
+        /* 意见箱样式 */
+        .opinion-box {
+            background: #fff8ed;
+            border-radius: 1.5rem;
+            padding: 1.4rem 1.6rem;
+            margin-top: 0.5rem;
+            border: 1px solid #f5dbaa;
+        }
+        .opinion-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #c25d00;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .opinion-desc {
+            font-size: 0.85rem;
+            color: #826a42;
+            margin-bottom: 1rem;
+        }
+        .opinion-form textarea {
+            width: 100%;
+            border-radius: 1rem;
+            border: 1px solid #f3d9ac;
+            background: white;
+            padding: 0.8rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            resize: vertical;
+            transition: 0.2s;
+        }
+        .opinion-form textarea:focus {
+            outline: none;
+            border-color: #e67e22;
+            box-shadow: 0 0 0 2px rgba(230,126,34,0.2);
+        }
+        .mail-btn {
+            background: #e67e22;
+            border: none;
+            color: white;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 0.8rem;
+        }
+        .mail-btn:hover {
+            background: #c95f0f;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px dashed #e5d5b0;
+            color: #8f7958;
+            font-size: 0.75rem;
+        }
+        /* 滚动显示动画 */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.65s ease;
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* 响应式 */
+        @media (max-width: 700px) {
+            .container {
+                padding: 1rem 1rem 2rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .youth-text {
+                font-size: 1.4rem;
+            }
+            .eagle-icon {
+                font-size: 2.6rem;
+            }
+            .card {
+                padding: 1.2rem 1.2rem;
+            }
+            .section-title {
+                font-size: 1.3rem;
+            }
+        }
+        .btn-top {
+            position: fixed;
+            bottom: 1.5rem;
+            right: 1.2rem;
+            background: #f5a623;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            opacity: 0;
+            transition: opacity 0.2s, transform 0.2s;
+            pointer-events: none;
+            z-index: 99;
+            cursor: pointer;
+        }
+        .btn-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .btn-top:hover {
+            background: #d45f1a;
+        }
+    </style>
+</head>
+<body>
+<div class="progress-bar" id="progressBar"></div>
+<div class="container">
+    <!-- 雄鹰 + 少年的羽翼 + ccc认证 新增区域 -->
+    <div class="eagle-section fade-up">
+        <div class="eagle-icon">
+            🦅
+        </div>
+        <div class="youth-text">少年的羽翼</div>
+        <div class="ccc-badge">
+            <i class="fas fa-certificate"></i> CCC 认证
+        </div>
+    </div>
+
+    <!-- Hero 区域 -->
+    <div class="hero fade-up">
+        <div class="hero-badge"><i class="fas fa-skull-crosswalk"></i> 流量警示录 · 行业镜鉴</div>
+        <h1>少羽 · 杨志平</h1>
+        <div class="hero-sub">“身法天花板”到永久封禁，千万顶流的极速坠落</div>
+        <div class="hero-meta">
+            <span><i class="fas fa-map-marker-alt"></i> 河南 · 2002</span>
+            <span><i class="fab fa-kickstarter"></i> 向日葵小班 · 羽家军</span>
+            <span><i class="fas fa-gamepad"></i> 和平精英 · 钢枪身法流</span>
+        </div>
+    </div>
+
+    <!-- 总览引语 -->
+    <div class="card fade-up">
+        <p style="font-size:0.92rem; font-weight: 500;">⚡ 少羽，本名杨志平，2002年出生于河南省，快手平台《和平精英》领域极具影响力的头部游戏主播，“向日葵小班”核心成员，钢枪身法流打法开创性人物。凭借千万粉丝与现象级流量成为快手游戏赛道标志性存在，却也因流量裹挟、低俗炒作、开挂作弊等行径彻底跌落，<span class="highlight-text">成为直播行业规范发展的典型反面缩影</span>。</p>
+        <div class="divider"></div>
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">1000w+</div><div class="stat-label">快手粉丝巅峰</div></div>
+            <div class="stat-item"><div class="stat-number">6赛季</div><div class="stat-label">双排淘汰榜榜首</div></div>
+            <div class="stat-item"><div class="stat-number">9000分</div><div class="stat-label">双排淘汰分封顶</div></div>
+            <div class="stat-item"><div class="stat-number">数十亿</div><div class="stat-label">身法教学播放量</div></div>
+        </div>
+    </div>
+
+    <!-- 1. 早期入局 -->
+    <div class="card fade-up">
+        <div class="section-title"><i class="fas fa-seedling"></i> 早期入局 · 普通玩家的逆袭</div>
+        <p style="font-size:0.92rem;"><span class="badge-year">2018年</span> 彼时《刺激战场》风靡全网，快手平台大力扶持游戏内容。少羽凭借极高天赋与魔鬼训练，练就<span class="highlight-text">近距离钢枪、灵活身法</span>的顶尖操作。从分享对局集锦起步，凭借流畅击杀镜头迅速吸粉。随后与好友组建“<strong>向日葵小班</strong>”，全员黄色工装，主打“兄弟义气”。</p>
+        <div class="quote">
+            <i class="fas fa-users"></i> “决赛圈让鸡给粉丝”、“带粉丝上分” —— 强互动拉近距离，“羽家军”初具雏形，口号“少羽牛逼”燃爆直播间。
+        </div>
+        <p style="font-size:0.92rem;">凭借硬实力与精准的青少年受众定位，少羽从普通玩家蜕变为快手潜力新星，为后续现象级爆发奠定根基。</p>
+    </div>
+
+    <!-- 2. 巅峰时刻：身法天花板 + 千万流量 -->
+    <div class="card fade-up">
+        <div class="section-title"><i class="fas fa-chart-line"></i> 巅峰时刻 · 钢枪神话 & 顶流加冕</div>
+        <p style="font-size:0.92rem;">2019–2021年人气核爆式增长，操作极具观赏性。<strong>连续六个赛季登顶《和平精英》双排淘汰榜榜首</strong>，SS7赛季豪取<strong class="highlight-text">“六榜战神”</strong>，SS8赛季再斩三榜榜首。2020年双排淘汰分达到<span class="highlight-text">9000分天花板</span>，全网公认“身法天花板”。独创<span class="highlight-text">UZI跳枪、侧身拉枪</span>等教科书级技巧，身法教学短视频累计播放量<span class="highlight-text">突破数十亿次</span>，成为无数玩家模仿范本。</p>
+        <div class="stats-grid">
+            <div class="stat-item"><div class="stat-number">百万级</div><div class="stat-label">单场直播峰值人气</div></div>
+            <div class="stat-item"><div class="stat-number">快手热榜</div><div class="stat-label">常驻游戏分区顶流</div></div>
+            <div class="stat-item"><div class="stat-number">“筷子+水泥”</div><div class="stat-label">全网刷屏口头禅</div></div>
+        </div>
+        <p style="font-size:0.92rem;">内容风格直白热烈，搭配激情BGM，营造强烈爽感。口头禅“筷子+水泥”“看我操作”病毒式传播，受邀参加多项游戏活动，与全网头部主播同台，成为快手游戏直播难以绕开的标志人物。</p>
+    </div>
+
+    <!-- 3. 风格争议：流量漩涡与口碑裂痕 -->
+    <div class="card fade-up">
+        <div class="section-title"><i class="fas fa-fire"></i> 风格争议 · 流量裹挟下的低俗化</div>
+        <span class="warning-tag"><i class="fas fa-exclamation-triangle"></i> 偏离公序良俗</span>
+        <p style="font-size:0.92rem;">为维持热度，少羽内容逐渐走向<span class="highlight-text">低俗化、脏话连篇</span>，直播中频繁嘲讽他人，使用恶俗言论，过度迎合低龄粉丝，引发家长群体反感。同时“钢枪大神”人设遭遇<span class="highlight-text">开挂质疑</span>，网友曝光其账号存在第三方辅助工具嫌疑，尽管本人否认，但始终未拿出有力证据自证，口碑严重裂痕。“争议也是流量”的扭曲观念，使其一步步滑向深渊。</p>
+        <div class="quote">
+            <i class="fas fa-dice-d6"></i> 身法教学固然封神，但人设地基一旦松动，粉丝信仰也随之动摇。
+        </div>
+    </div>
+
+    <!-- 4. 违规落幕：触碰红线永久封禁 -->
+    <div class="card fade-up">
+        <div class="section-title"><i class="fas fa-ban" style="color:#c2410c;"></i> 违规落幕 · 红线雷区终结直播生涯</div>
+        <p style="font-size:0.92rem;"><span class="badge-year">2024-2025年</span> 少羽一系列行为彻底越界：</p>
+        <ul class="feature-list">
+            <li><i class="fas fa-handcuffs"></i> <strong>自导自演“被殴打”闹剧</strong> — 谎称因直播遭人报复，引发社会不良影响，被警方依法行政拘留。</li>
+            <li><i class="fas fa-child"></i> <strong>引导未成年粉丝在中高考试卷上书写“少羽牛逼”</strong> — 严重违背教育原则，误导青少年价值观，引发各界强烈谴责。</li>
+            <li><i class="fas fa-gamepad"></i> <strong>官方实锤开挂</strong> — 2025年《和平精英》官方调查确认多个游戏账号存在作弊行为，所有违规账号处以<span class="highlight-text">封禁10年</span>处罚。</li>
+            <li><i class="fab fa-kickstarter"></i> <strong>快手平台永久封禁</strong> — 依据《网络直播行为规范》，直播间永久封停，“向日葵小班”团队解散。</li>
+        </ul>
+        <div class="quote" style="background:#f9e3cf; border-left-color:#c2410c;">
+            <i class="fas fa-skull"></i> 从千万粉丝的顶流主播，到账号封禁、团队解散，少羽彻底淡出公众视野。一段流量造神又迅速坍缩的悲剧，留给行业无尽反思。
+        </div>
+    </div>
+
+    <!-- 5. 行业镜鉴 + 反思 -->
+    <div class="card fade-up">
+        <div class="section-title"><i class="fas fa-balance-scale"></i> 流量警示 · 直播行业的必读反面教材</div>
+        <p style="font-size:0.92rem;">少羽的经历成为直播行业规范发展进程中的一面镜子：<strong>流量并非万能钥匙</strong>，缺乏底线意识与正向价值观，即便登顶也会瞬间归零。主播需以健康内容为导向，平台更应加强监管，杜绝低俗炒作与作弊乱象。尤其面对低龄粉丝群体，必须承担社会责任。</p>
+        <p style="font-size:0.92rem;">如今，“向日葵小班”早已解散，“少羽牛逼”的口号声归于沉寂，但他的大起大落持续提醒着每一位内容创作者——唯有恪守底线、传递正能量，才能走得长远。</p>
+        <div class="divider"></div>
+        <div style="display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; margin-top: 0.8rem;">
+            <span style="background:#f2e5d2; padding: 0.2rem 0.9rem; border-radius: 50px; font-size:0.75rem;"><i class="fas fa-history"></i> 2018-2025 七年浮沉</span>
+            <span style="background:#f2e5d2; padding: 0.2rem 0.9rem; border-radius: 50px; font-size:0.75rem;"><i class="fas fa-newspaper"></i> 千万流量 · 永久封禁</span>
+            <span style="background:#f2e5d2; padding: 0.2rem 0.9rem; border-radius: 50px; font-size:0.75rem;"><i class="fas fa-school"></i> 警示未成年人保护</span>
+        </div>
+    </div>
+
+    <!-- 额外细节补充：完整记录 -->
+    <div class="card fade-up">
+        <div class="section-title"><i class="fas fa-clipboard-list"></i> 完整记录 · 流量巨星的争议档案</div>
+        <div style="display: grid; gap: 0.8rem; font-size:0.88rem;">
+            <div><i class="fas fa-chart-simple"></i> <strong>数据实绩：</strong> SS7赛季六榜战神，SS8三榜榜首，双排淘汰分9000分登顶；“身法教学”累计播放量数十亿；独创UZI跳枪、侧身拉枪风靡全网。</div>
+            <div><i class="fas fa-users-between"></i> <strong>粉丝文化：</strong> “羽家军”自称，口号“少羽牛逼”，向日葵小班黄色工装兄弟情，带粉上分、决赛圈让鸡成为经典互动。</div>
+            <div><i class="fas fa-microphone-alt"></i> <strong>争议节点：</strong> 低俗言论、开挂疑云、自导自演被殴打行政拘留、诱导未成年人在试卷涂鸦，直接触发全网抵制。</div>
+            <div><i class="fas fa-gavel"></i> <strong>处罚结果：</strong> 《和平精英》官方封禁账号10年，快手永久封禁直播权限，相关团队解散，账号内容清空，彻底退网。</div>
+            <div><i class="fas fa-quote-right"></i> <strong>官方定调：</strong> 违背公序良俗，误导未成年人，成为行业重点整治典型案例，也推动了平台对游戏直播内容的严管。</div>
+        </div>
+    </div>
+
+    <!-- 意见箱（让用户给指定邮箱发邮件） -->
+    <div class="opinion-box fade-up">
+        <div class="opinion-title">
+            <i class="fas fa-inbox"></i> 意见箱
+        </div>
+        <div class="opinion-desc">
+            留下您的看法或建议，帮助我们改进内容。您的意见将发送至 <strong>qaedtguh@Outlook.com</strong>
+        </div>
+        <div class="opinion-form">
+            <textarea id="feedbackMsg" rows="3" placeholder="请写下您的观点、建议或疑问..."></textarea>
+            <button class="mail-btn" id="sendOpinionBtn"><i class="fas fa-paper-plane"></i> 发送邮件</button>
+        </div>
+        <p style="font-size:0.7rem; color:#a0814b; margin-top: 10px;"><i class="fas fa-envelope"></i> 点击后将唤起本地邮件客户端，请确保已配置默认邮箱。</p>
+    </div>
+
+    <footer>
+        <i class="far fa-copyright"></i> 行业观察 · 少羽（杨志平）事件全记录 | 警示直播生态，守护清朗网络空间
+    </footer>
+</div>
+
+<!-- 回到顶部按钮 -->
+<div class="btn-top" id="backToTop">
+    <i class="fas fa-arrow-up"></i>
+</div>
+
+<script>
+    // 滚动进度条 + 回到顶部按钮
+    const progressBar = document.getElementById('progressBar');
+    const backBtn = document.getElementById('backToTop');
+    
+    function updateProgress() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = (scrollTop / scrollHeight) * 100;
+        progressBar.style.width = percent + '%';
+        if (scrollTop > 300) {
+            backBtn.classList.add('show');
+        } else {
+            backBtn.classList.remove('show');
+        }
+    }
+    window.addEventListener('scroll', updateProgress);
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    backBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    // 意见箱邮件发送功能
+    const sendBtn = document.getElementById('sendOpinionBtn');
+    const feedbackTextarea = document.getElementById('feedbackMsg');
+    
+    sendBtn.addEventListener('click', () => {
+        let content = feedbackTextarea.value.trim();
+        const defaultMsg = "（未填写具体意见）";
+        if (content === "") {
+            content = defaultMsg;
+        }
+        const subject = encodeURIComponent("少羽专题页 · 观众意见反馈");
+        const body = encodeURIComponent("用户意见：\n" + content + "\n\n——来自少羽警示录网页");
+        window.location.href = `mailto:qaedtguh@Outlook.com?subject=${subject}&body=${body}`;
+        // 简单提示（可选）
+        setTimeout(() => {
+            alert("邮件客户端已启动，若未自动弹出请手动发送。感谢您的反馈！");
+        }, 100);
+    });
+
+    // 滚动显示动画
+    const fadeElements = document.querySelectorAll('.fade-up');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.1, rootMargin: "0px 0px -15px 0px" });
+    
+    fadeElements.forEach(el => observer.observe(el));
+    
+    window.addEventListener('load', () => {
+        fadeElements.forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 70) {
+                el.classList.add('visible');
+                observer.unobserve(el);
+            }
+        });
+    });
+</script>
+</body>
+</html>
